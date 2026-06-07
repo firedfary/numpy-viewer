@@ -17,6 +17,9 @@ def test_data_loader():
     assert meta["dtype"] == "float64"
     stats = loader.get_statistics()
     assert float(stats["min"]) >= -1.0 and float(stats["max"]) <= 1.0
+    assert "non_zero_ratio" in stats
+    assert "nan_count" in stats
+    assert "nan_ratio" in stats
     print("[OK] 1D array loaded and verified successfully.")
     
     # 2. Test 2D array

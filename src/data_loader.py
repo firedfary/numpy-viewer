@@ -164,7 +164,10 @@ class NumpyDataLoader:
                 "max": "N/A",
                 "mean": "N/A",
                 "std": "N/A",
-                "non_zero": "N/A"
+                "non_zero": "N/A",
+                "non_zero_ratio": "N/A",
+                "nan_count": "N/A",
+                "nan_ratio": "N/A"
             }
             
         try:
@@ -175,15 +178,30 @@ class NumpyDataLoader:
             arr_std = np.nanstd(arr)
             non_zero = np.count_nonzero(arr)
             
+            # Non-zero ratio
+            total_elements = arr.size
+            non_zero_pct = (non_zero / total_elements) * 100 if total_elements > 0 else 0.0
+            
+            # Count NaNs (only check for float/complex arrays)
+            if np.issubdtype(arr.dtype, np.floating) or np.issubdtype(arr.dtype, np.complexfloating):
+                nan_count = np.isnan(arr).sum()
+            else:
+                nan_count = 0
+            nan_pct = (nan_count / total_elements) * 100 if total_elements > 0 else 0.0
+            
             # Formatting values nicely
             fmt = lambda v: f"{v:.6g}" if isinstance(v, (float, np.floating)) else str(v)
+            pct_fmt = lambda v: f"{v:.2f}%"
             
             return {
                 "min": fmt(arr_min),
                 "max": fmt(arr_max),
                 "mean": fmt(arr_mean),
                 "std": fmt(arr_std),
-                "non_zero": str(non_zero)
+                "non_zero": str(non_zero),
+                "non_zero_ratio": pct_fmt(non_zero_pct),
+                "nan_count": str(nan_count),
+                "nan_ratio": pct_fmt(nan_pct)
             }
         except Exception as e:
             return {
@@ -192,7 +210,10 @@ class NumpyDataLoader:
                 "max": "Error",
                 "mean": "Error",
                 "std": "Error",
-                "non_zero": "Error"
+                "non_zero": "Error",
+                "non_zero_ratio": "Error",
+                "nan_count": "Error",
+                "nan_ratio": "Error"
             }
 
     def close(self):

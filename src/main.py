@@ -175,6 +175,9 @@ class MainWindow(QMainWindow):
         self.stat_mean = self.create_meta_row(stats_layout, "Mean:")
         self.stat_std = self.create_meta_row(stats_layout, "Std Dev:")
         self.stat_nonzero = self.create_meta_row(stats_layout, "Non-zeros:")
+        self.stat_nonzero_ratio = self.create_meta_row(stats_layout, "Non-zero %:")
+        self.stat_nan_count = self.create_meta_row(stats_layout, "NaN Count:")
+        self.stat_nan_ratio = self.create_meta_row(stats_layout, "NaN %:")
         
         sidebar_layout.addWidget(stats_card)
         sidebar_layout.addStretch() # Push everything up
@@ -388,6 +391,9 @@ class MainWindow(QMainWindow):
             self.stat_mean.setText(stats.get("mean", "-"))
             self.stat_std.setText(stats.get("std", "-"))
             self.stat_nonzero.setText(stats.get("non_zero", "-"))
+            self.stat_nonzero_ratio.setText(stats.get("non_zero_ratio", "-"))
+            self.stat_nan_count.setText(stats.get("nan_count", "-"))
+            self.stat_nan_ratio.setText(stats.get("nan_ratio", "-"))
         else:
             self.clear_stats_labels()
 
@@ -408,6 +414,9 @@ class MainWindow(QMainWindow):
         self.stat_mean.setText("-")
         self.stat_std.setText("-")
         self.stat_nonzero.setText("-")
+        self.stat_nonzero_ratio.setText("-")
+        self.stat_nan_count.setText("-")
+        self.stat_nan_ratio.setText("-")
 
     # --- HELP ACTIONS ---
     def show_association_info(self):

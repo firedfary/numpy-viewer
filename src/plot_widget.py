@@ -114,14 +114,9 @@ class PlotWidget(QWidget):
 
     def clear_plot(self, message="No Array Loaded"):
         """Clears the plot and displays a placeholder message."""
-        self.ax.clear()
-        
-        if self.colorbar is not None:
-            try:
-                self.colorbar.remove()
-            except Exception:
-                pass
-            self.colorbar = None
+        self.figure.clear()
+        self.ax = self.figure.add_subplot(111)
+        self.colorbar = None
             
         self.ax.text(0.5, 0.5, message, 
                      color=self.text_color, 
@@ -146,15 +141,9 @@ class PlotWidget(QWidget):
             self.clear_plot(f"Cannot plot non-numeric array type: {array.dtype}")
             return
             
-        self.ax.clear()
-        
-        # Clean up existing colorbar
-        if self.colorbar is not None:
-            try:
-                self.colorbar.remove()
-            except Exception:
-                pass
-            self.colorbar = None
+        self.figure.clear()
+        self.ax = self.figure.add_subplot(111)
+        self.colorbar = None
             
         try:
             # Check dimensions
